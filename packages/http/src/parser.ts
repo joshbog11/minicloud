@@ -1,21 +1,47 @@
-import { type HttpHeaders, type ParseLimits, type ParseResult, DEFAULT_LIMITS, HttpError } from './types.js';
-import { decodeChunked } from './chunked.js';
+import {
+  type HttpHeaders,
+  type ParseLimits,
+  type ParseResult,
+  DEFAULT_LIMITS,
+  HttpError,
+} from "./types.js";
+import { decodeChunked } from "./chunked.js";
 
-export const CRLF = '\r\n';
+export const CRLF = "\r\n";
 
 /**
- * T1: parse "GET /path?x=1 HTTP/1.1".
+ * T1: parse "GET /path?x=1 HTTP/1.1" or "POST /submit HTTP/1.0" as examples.
  * - exactly three parts separated by single spaces, otherwise 400
  * - method must be a token (letters A-Z), otherwise 400
- * - version must be HTTP/1.0 or HTTP/1.1; other well-formed HTTP/x.y => 505, garbage => 400
+ * - version must be HTTP/1.0 or HTTP/1.1; other well-formed HTTP/x.y => 505, anything unrecognised => 400
  */
 export function parseRequestLine(line: string): {
   method: string;
   target: string;
-  version: 'HTTP/1.0' | 'HTTP/1.1';
+  version: "HTTP/1.0" | "HTTP/1.1";
 } {
-  void line;
-  throw new HttpError(500, 'TODO(T1): implement parseRequestLine');
+  const parts = line.split(" ");
+  if (parts.length !== 3) {
+    throw new HttpError(400, "Bad Request");
+  }
+
+  const [method = "", target = "", version = ""] = parts;
+
+  // reject any lower case string
+  if (!/^[A-Z]+$/.test(method)) {
+    throw new HttpError(400, "Bad method");
+  }
+
+  if (version === "HTTP/1.0" || version === "HTTP/1.1") {
+    return { method, target, version };
+  }
+
+  // reject any non HTTP/single-int.singular-int variant (e.g. HTTP/10.10 is invalid, HTTP/1.1 is valid)
+  if (/^HTTP\/\d\.\d$/.test(version)) {
+    throw new HttpError(505, "HTTP version not supported");
+  }
+
+  throw new HttpError(400, "Bad version");
 }
 
 /**
@@ -26,7 +52,7 @@ export function parseRequestLine(line: string): {
  */
 export function parseHeaders(lines: string[]): HttpHeaders {
   void lines;
-  throw new HttpError(500, 'TODO(T2): implement parseHeaders');
+  throw new HttpError(500, "TODO(T2): implement parseHeaders");
 }
 
 /**
@@ -40,9 +66,12 @@ export function parseHeaders(lines: string[]): HttpHeaders {
  * - `consumed` = bytes used by this request, so the caller can keep the rest
  * T7 adds Transfer-Encoding: chunked (use decodeChunked).
  */
-export function parseRequest(buf: Buffer, limits: ParseLimits = DEFAULT_LIMITS): ParseResult {
+export function parseRequest(
+  buf: Buffer,
+  limits: ParseLimits = DEFAULT_LIMITS,
+): ParseResult {
   void buf;
   void limits;
   void decodeChunked;
-  throw new HttpError(500, 'TODO(T3): implement parseRequest');
+  throw new HttpError(500, "TODO(T3): implement parseRequest");
 }
