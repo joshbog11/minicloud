@@ -1,4 +1,3 @@
-import { describe, expect, it } from '@jest/globals';
 import { decodeChunked } from '../src/chunked.js';
 import { parseRequest } from '../src/parser.js';
 import { HttpError } from '../src/types.js';

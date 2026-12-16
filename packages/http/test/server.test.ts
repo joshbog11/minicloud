@@ -1,5 +1,4 @@
 import { setTimeout as sleep } from 'node:timers/promises';
-import { describe, expect, it } from '@jest/globals';
 import type { Handler } from '../src/types.js';
 import { rawExchange, req, splitResponse, splitResponses, withServer } from './helpers.js';
 

@@ -1,4 +1,3 @@
-import { describe, expect, it } from '@jest/globals';
 import { parseHeaders, parseRequest, parseRequestLine } from '../src/parser.js';
 import { HttpError } from '../src/types.js';
 import { req } from './helpers.js';
