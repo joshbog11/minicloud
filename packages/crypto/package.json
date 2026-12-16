@@ -1,0 +1,8 @@
+{
+  "name": "@minicloud/crypto",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SHA-256 by hand, password hashing, JWT signing, a self-signed CA and TLS.",
+  "exports": { ".": "./src/index.ts" }
+}

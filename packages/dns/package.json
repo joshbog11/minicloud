@@ -1,0 +1,8 @@
+{
+  "name": "@minicloud/dns",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recursive DNS resolver over UDP (node:dgram), binary message parsing.",
+  "exports": { ".": "./src/index.ts" }
+}

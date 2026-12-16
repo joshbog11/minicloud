@@ -1,0 +1,8 @@
+{
+  "name": "@minicloud/iam",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Authentication and an AWS-style IAM policy engine.",
+  "exports": { ".": "./src/index.ts" }
+}

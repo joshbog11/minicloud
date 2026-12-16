@@ -1,0 +1,29 @@
+{
+  "name": "minicloud",
+  "private": true,
+  "type": "module",
+  "description": "Build your own mini cloud in TypeScript: HTTP, DNS, proxy, crypto, IAM, security, deploy.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watchAll",
+    "test:http": "jest packages/http",
+    "typecheck": "tsc --noEmit",
+    "dev:http": "tsx watch packages/http/examples/hello.ts",
+    "echo": "tsx packages/http/examples/echo.ts"
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.5.2",
+    "@swc/core": "^1.16.31",
+    "@swc/jest": "^0.2.39",
+    "@types/node": "^26.6.12",
+    "jest": "^30.5.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

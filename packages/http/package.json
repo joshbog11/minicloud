@@ -1,0 +1,8 @@
+{
+  "name": "@minicloud/http",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Weeks 1-2: an HTTP/1.1 server built on raw TCP (node:net).",
+  "exports": { ".": "./src/index.ts" }
+}

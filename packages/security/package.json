@@ -1,0 +1,8 @@
+{
+  "name": "@minicloud/security",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Attack your own stack: OWASP Top 10 exploit scripts and fixes.",
+  "exports": { ".": "./src/index.ts" }
+}
