@@ -5,7 +5,6 @@ import {
   DEFAULT_LIMITS,
   HttpError,
 } from "./types.js";
-import { decodeChunked } from "./chunked.js";
 
 export const CRLF = "\r\n";
 
